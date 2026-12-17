@@ -1,0 +1,38 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#2b2119;--paper:#eadbb9;--gold:#9a7440}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17120f;font-family:Georgia,"Times New Roman",serif}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hidden{display:none!important}
+.cover-screen{background:radial-gradient(ellipse at center,#403024 0,#17120f 75%);padding:18px}
+.cover-button{border:0;background:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:16px;max-width:min(88vw,520px);max-height:92vh}
+.cover-frame{display:block;padding:13px;border:7px ridge #987343;border-radius:5px;background:linear-gradient(135deg,#4a2d18,#b28a4d 20%,#3a2417 45%,#a47b42 75%,#392317);box-shadow:0 15px 45px #000b,inset 0 0 0 2px #d3b77b,inset 0 0 0 7px #422b1b}
+.cover-frame img{display:block;max-width:100%;max-height:78vh;object-fit:contain;border:1px solid #d6bd8a;box-shadow:0 0 0 2px #26190f}
+.tap-hint{font:11px/1.4 Arial,sans-serif;letter-spacing:3px;color:#e4cfaa;text-align:center}
+.reader-screen{background:#211a14;flex-direction:column;padding:16px 12px 26px}
+.book-shell{width:min(100%,900px);height:min(78vh,720px);display:flex;flex-direction:column;justify-content:center}
+.book-spread{display:grid;grid-template-columns:1fr 1fr;width:100%;height:100%;perspective:1800px;filter:drop-shadow(0 16px 22px #0009)}
+.page{min-width:0;background:radial-gradient(ellipse at center,#f4e9cf 0,#e7d7b3 75%,#d0bb91 100%);color:var(--ink);position:relative;overflow:hidden}
+.left-page{border-radius:5px 0 0 5px;border-right:1px solid #b49a6d;box-shadow:inset -10px 0 18px #7b5d3322}
+.right-page{border-radius:0 5px 5px 0;box-shadow:inset 10px 0 18px #7b5d3322}
+.page:before{content:"";position:absolute;inset:9px;border:1px solid #a98a58;pointer-events:none}
+.page-inner{position:relative;height:100%;padding:clamp(20px,4vw,48px);display:flex;flex-direction:column;align-items:center;text-align:center;justify-content:center}
+.ornament{color:#9a7440;font-size:18px;letter-spacing:5px;margin-bottom:24px}
+.eyebrow,.chapter-label{font:10px Arial,sans-serif;letter-spacing:3px;color:#80633a}
+.page h1{font-size:clamp(23px,5vw,48px);line-height:1.08;letter-spacing:2px;color:#4b3421;margin:12px 0}
+.season{letter-spacing:5px;font-size:12px;color:#80633a}
+.page-art{font-size:58px;color:#987344;margin:25px 0}
+.small-note{font-style:italic;color:#80633a;font-size:12px}
+.page h2{font-size:clamp(18px,3vw,30px);font-weight:normal;color:#4b3421;margin:16px 0}
+.rule{height:1px;width:65%;background:#ad9164;margin:8px 0 20px}
+#pageText{font-size:clamp(13px,2vw,18px);line-height:1.75;text-align:justify;white-space:pre-wrap;max-width:42em}
+.page-number{margin-top:auto;padding-top:15px;font-size:12px;color:#80633a}
+.reader-hint{font:10px Arial,sans-serif;color:#c9b28b;text-align:center;padding:12px 4px}
+.page-picker-toggle,.back-cover{position:fixed;bottom:calc(12px + env(safe-area-inset-bottom));border:1px solid #a98a58;background:#30251b;color:#e9d9b8;border-radius:20px;padding:9px 13px;font:11px Arial,sans-serif;opacity:.82}
+.page-picker-toggle{left:14px}.back-cover{right:14px}
+.page-picker{position:fixed;bottom:calc(58px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(90vw,320px);background:#f0e2c4;color:#332619;padding:16px;border:2px solid #987343;box-shadow:0 8px 28px #0009;border-radius:5px;font:13px Arial,sans-serif}
+.picker-row{display:flex;gap:8px;margin-top:9px}
+.picker-row input{width:100%;min-width:0;padding:10px;border:1px solid #9d8157;background:#fff9ed;color:#332619}
+.picker-row button{padding:10px 16px;background:#49331f;color:#fff;border:0}
+@media(max-width:520px){.reader-screen{padding:12px 7px 25px}.book-shell{height:72vh}.page-inner{padding:18px 15px}.page:before{inset:6px}#pageText{line-height:1.55}.cover-frame{padding:9px;border-width:5px}}
+@media(orientation:landscape) and (max-height:500px){.book-shell{height:80vh}.reader-screen{padding:5px 12px 18px}.reader-hint{padding:5px}}
